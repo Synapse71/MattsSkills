@@ -147,6 +147,16 @@ def pick(d, *names, default=None):
 
 POLYPIZZA_LICENCES = {0: "CC-BY", 1: "CC0"}
 
+# 面数预算：soft 只做标注，hard 才真过滤。默认 hard=None（不静默丢结果），
+# 软阈值 20k 来自 SKILL.md 的道具预算；场景可用 --max-tris 150000。
+BUILTIN_DEFAULTS = {"soft_tris": 20000, "hard_tris": None}
+
+
+def config_defaults(cfg):
+    d = dict(BUILTIN_DEFAULTS)
+    d.update(cfg.get("defaults") or {})
+    return d
+
 
 def _polypizza_record(rec):
     """把 Poly Pizza 的原始记录（ID / Title / Creator / Licence / Tri Count …）
@@ -525,6 +535,14 @@ def cmd_search(cfg, args):
             print(f"[{n}] {e}", file=sys.stderr)
         except Exception as e:
             print(f"[{n}] 检索失败: {e}", file=sys.stderr)
+    d = config_defaults(cfg)
+    hard = args.max_tris if args.max_tris is not None else d.get("hard_tris")
+    soft = args.max_tris if args.max_tris is not None else d.get("soft_tris")
+    if hard:
+        results = [r for r in results if not r.get("tris") or int(r["tris"]) <= int(hard)]
+    for r in results:
+        r["over_budget"] = bool(soft and r.get("tris") and int(r["tris"]) > int(soft))
+
     results.sort(key=lambda r: -r.get("_score", 1))
     if args.json:
         print(json.dumps(results, ensure_ascii=False, indent=2))
@@ -533,11 +551,18 @@ def cmd_search(cfg, args):
         print("no results")
         return
     print(f"{'LIB':<11} {'ID':<26} {'NAME':<26} {'SIZE':<7} {'TRIS':<7} LICENSE")
+    over = 0
     for r in results:
         size = f"{r['size_m']}m" if r.get("size_m") else "-"
         tris = str(r.get("tris")) if r.get("tris") else "-"
+        if r.get("over_budget"):
+            tris += "!"
+            over += 1
         print(f"{r['library']:<11} {str(r['id'])[:25]:<26} {str(r['name'])[:25]:<26} "
               f"{size:<7} {tris:<7} {r.get('license','')}")
+    if over:
+        print(f"\n! = 超过面数软预算 {soft} tris（{over} 条，未过滤；"
+              f"用 --max-tris N 硬过滤）")
 
 
 def cmd_fetch(cfg, args):
@@ -591,6 +616,8 @@ def main():
     p.add_argument("--lib", action="append")
     p.add_argument("--type", choices=["models", "textures", "hdris"])
     p.add_argument("--limit", type=int, default=10)
+    p.add_argument("--max-tris", type=int, default=None,
+                   help="硬过滤：丢弃超过该三角面数的结果（不设则只在表格里标 !）")
     p.add_argument("--json", action="store_true")
 
     p = sub.add_parser("fetch")

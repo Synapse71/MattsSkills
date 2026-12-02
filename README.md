@@ -56,7 +56,7 @@ cd MattsSkills
 | `/blender-three-game-assets assets-add studio --local ~/Assets/Props` | 挂载本地素材目录 |
 | `/blender-three-game-assets assets-add team --http https://…/index.json` | 挂载在线素材索引 |
 | `/blender-three-game-assets assets-rm studio` | 卸载素材库 |
-| `/blender-three-game-assets assets-find "wooden chest" --type models` | 检索（只查已启用的库） |
+| `/blender-three-game-assets assets-find "wooden chest" --type models [--max-tris 20000]` | 检索（只查已启用的库；面数超预算的标 `!`，加 `--max-tris` 才过滤） |
 | `/blender-three-game-assets assets-get polyhaven treasure_chest --out assets` | 取回资产 |
 | `/blender-three-game-assets doctor` | 环境体检（Blender / Chrome / 网络 / 开关） |
 | `/blender-three-game-assets build specs/chest.json models/chest.glb` | spec → glb |

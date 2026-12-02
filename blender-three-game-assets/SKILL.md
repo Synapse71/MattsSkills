@@ -26,7 +26,7 @@ hero 资产（角色面部、有机曲面、手绘材质）不在能力范围内
 | `/blender-three-game-assets assets-add studio --local ~/Assets/Props` | `assets.py add studio --kind local --path …` |
 | `/blender-three-game-assets assets-add team --http https://…/index.json` | `assets.py add team --kind http --index-url …` |
 | `/blender-three-game-assets assets-rm studio` | `assets.py remove studio` |
-| `/blender-three-game-assets assets-find "wooden chest" --type models` | `assets.py search …` |
+| `/blender-three-game-assets assets-find "wooden chest" --type models [--max-tris 20000]` | `assets.py search …` |
 | `/blender-three-game-assets assets-get polyhaven treasure_chest --out assets` | `assets.py fetch …` |
 | `/blender-three-game-assets doctor` | `python3 scripts/doctor.py` |
 | `/blender-three-game-assets build specs/chest.json models/chest.glb` | `blender -b -P scripts/build_scene.py -- …` |
@@ -41,6 +41,8 @@ hero 资产（角色面部、有机曲面、手绘材质）不在能力范围内
   不要复述脚本实现。
 - `assets-*` 一律走 `assets.py`，**不要绕过开关直接调 API**。
 - 参数没给全时（如 `assets-add` 少了 `--local/--http`），按上表补齐再执行，不要反问。
+- 面数预算默认**只标注**（超 20k 的条目带 `!`）；只有显式 `--max-tris N` 才真过滤——
+  不要自己加过滤，避免把形状最对但面数高的资产静默丢掉。
 - 宿主没有 `/` 语法时（Codex 说 "use blender-three-game-assets"、Hermes 自动加载），
   把上表当作自然语言意图映射即可。
 

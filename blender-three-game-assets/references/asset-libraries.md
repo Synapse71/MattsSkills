@@ -59,11 +59,15 @@ key 的查找顺序：环境变量 `POLYPIZZA_API_KEY` → `~/.claude/settings.j
 - local → 直接返回源文件绝对路径（不复制）
 - http → 下载到 `<out>/`
 
-面数（`tris`）来源：
+面数（`tris`）来源与预算：
 - polyhaven → API 的 `polycount`（三角面）；直接决定要不要在导入后减面
 - polypizza → API 的 `Tri Count`
 - ambientcg → 只有材质，无面数
 - local/http 索引里写了 `tris` 就显示，没写就是 `-`
+
+预算规则：默认 `soft_tris=20000`（道具预算，来自验收章节），**只标注不丢弃**——
+超预算的条目标 `!`，JSON 带 `over_budget: true`。显式 `--max-tris N` 才硬过滤；
+场景类可用 `--max-tris 150000`。也可在注册表里写 `defaults.soft_tris` / `defaults.hard_tris`。
 
 ## 挂载自定义库
 
