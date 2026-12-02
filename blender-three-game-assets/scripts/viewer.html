@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>glb contact sheet</title>
+<style>
+  html, body { margin: 0; background: #10131a; overflow: hidden; }
+  canvas { display: block; }
+  .lbl {
+    position: fixed; font: 12px/1 ui-monospace, monospace; color: #9fb6d4;
+    letter-spacing: .08em; text-transform: uppercase; opacity: .85;
+  }
+  #meta {
+    position: fixed; left: 0; bottom: 6px; width: 100%; text-align: center;
+    font: 11px/1.5 ui-monospace, monospace; color: #6f86a3;
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="meta"></div>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

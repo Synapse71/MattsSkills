@@ -1,0 +1,607 @@
+{
+  "name": "camp_scene",
+  "up": "y",
+  "materials": {
+    "grass": {
+      "color": [
+        0.24,
+        0.36,
+        0.18
+      ],
+      "roughness": 0.95
+    },
+    "dirt": {
+      "color": [
+        0.34,
+        0.26,
+        0.17
+      ],
+      "roughness": 0.98
+    },
+    "stone": {
+      "color": [
+        0.38,
+        0.39,
+        0.4
+      ],
+      "roughness": 0.9
+    },
+    "bark": {
+      "color": [
+        0.26,
+        0.17,
+        0.1
+      ],
+      "roughness": 0.9
+    },
+    "leaf": {
+      "color": [
+        0.18,
+        0.34,
+        0.16
+      ],
+      "roughness": 0.85
+    },
+    "leaf_2": {
+      "color": [
+        0.22,
+        0.42,
+        0.2
+      ],
+      "roughness": 0.85
+    },
+    "wood": {
+      "color": [
+        0.42,
+        0.27,
+        0.14
+      ],
+      "roughness": 0.8
+    },
+    "iron": {
+      "color": [
+        0.3,
+        0.31,
+        0.34
+      ],
+      "roughness": 0.45,
+      "metallic": 0.8
+    },
+    "fire": {
+      "color": [
+        1.0,
+        0.55,
+        0.16
+      ],
+      "roughness": 0.5,
+      "emission": [
+        1.0,
+        0.45,
+        0.1
+      ],
+      "emission_strength": 6.0
+    },
+    "skin": {
+      "color": [
+        0.8,
+        0.62,
+        0.48
+      ],
+      "roughness": 0.7
+    },
+    "cloth_red": {
+      "color": [
+        0.55,
+        0.15,
+        0.14
+      ],
+      "roughness": 0.85
+    },
+    "cloth_blue": {
+      "color": [
+        0.15,
+        0.25,
+        0.48
+      ],
+      "roughness": 0.85
+    },
+    "cloth_green": {
+      "color": [
+        0.2,
+        0.38,
+        0.24
+      ],
+      "roughness": 0.85
+    },
+    "dark": {
+      "color": [
+        0.16,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.9
+    }
+  },
+  "objects": [
+    {
+      "name": "ground",
+      "type": "box",
+      "size": [
+        16,
+        0.2,
+        16
+      ],
+      "loc": [
+        0,
+        -0.1,
+        0
+      ],
+      "material": "grass"
+    },
+    {
+      "name": "clearing",
+      "type": "cyl",
+      "size": [
+        3.1,
+        0.06,
+        40
+      ],
+      "loc": [
+        0.2,
+        0.02,
+        0.3
+      ],
+      "material": "dirt"
+    },
+    {
+      "name": "path",
+      "type": "box",
+      "size": [
+        1.8,
+        0.06,
+        6.4
+      ],
+      "loc": [
+        -3.4,
+        0.02,
+        3.0
+      ],
+      "rot": [
+        0,
+        18,
+        0
+      ],
+      "material": "dirt"
+    },
+    {
+      "name": "log_a",
+      "type": "cyl",
+      "size": [
+        0.13,
+        0.95,
+        12
+      ],
+      "loc": [
+        0.2,
+        0.16,
+        0.3
+      ],
+      "rot": [
+        0,
+        0,
+        90
+      ],
+      "material": "bark"
+    },
+    {
+      "name": "log_b",
+      "type": "cyl",
+      "size": [
+        0.12,
+        0.9,
+        12
+      ],
+      "loc": [
+        0.2,
+        0.16,
+        0.3
+      ],
+      "rot": [
+        0,
+        0,
+        30
+      ],
+      "material": "bark"
+    },
+    {
+      "name": "flame",
+      "type": "cone",
+      "size": [
+        0.22,
+        0.62,
+        14
+      ],
+      "loc": [
+        0.2,
+        0.44,
+        0.3
+      ],
+      "material": "fire"
+    },
+    {
+      "name": "ember",
+      "type": "sphere",
+      "size": [
+        0.1,
+        12,
+        8
+      ],
+      "loc": [
+        0.2,
+        0.22,
+        0.3
+      ],
+      "material": "fire"
+    },
+    {
+      "name": "stone_a",
+      "type": "sphere",
+      "size": [
+        0.2,
+        12,
+        8
+      ],
+      "loc": [
+        0.95,
+        0.1,
+        0.3
+      ],
+      "scale": [
+        1,
+        0.7,
+        0.9
+      ],
+      "material": "stone"
+    },
+    {
+      "name": "stone_b",
+      "type": "sphere",
+      "size": [
+        0.17,
+        12,
+        8
+      ],
+      "loc": [
+        -0.55,
+        0.09,
+        0.55
+      ],
+      "scale": [
+        1,
+        0.7,
+        0.9
+      ],
+      "material": "stone"
+    },
+    {
+      "name": "stone_c",
+      "type": "sphere",
+      "size": [
+        0.15,
+        12,
+        8
+      ],
+      "loc": [
+        0.3,
+        0.08,
+        1.0
+      ],
+      "scale": [
+        1,
+        0.7,
+        0.9
+      ],
+      "material": "stone"
+    },
+    {
+      "name": "trunk_a",
+      "type": "cyl",
+      "size": [
+        0.2,
+        2.4,
+        12
+      ],
+      "loc": [
+        -4.2,
+        1.2,
+        -2.6
+      ],
+      "material": "bark"
+    },
+    {
+      "name": "canopy_a1",
+      "type": "cone",
+      "size": [
+        1.45,
+        2.4,
+        16
+      ],
+      "loc": [
+        -4.2,
+        3.0,
+        -2.6
+      ],
+      "material": "leaf"
+    },
+    {
+      "name": "canopy_a2",
+      "type": "cone",
+      "size": [
+        1.05,
+        1.8,
+        16
+      ],
+      "loc": [
+        -4.2,
+        4.0,
+        -2.6
+      ],
+      "material": "leaf_2"
+    },
+    {
+      "name": "trunk_b",
+      "type": "cyl",
+      "size": [
+        0.17,
+        2.0,
+        12
+      ],
+      "loc": [
+        4.0,
+        1.0,
+        -3.2
+      ],
+      "material": "bark"
+    },
+    {
+      "name": "canopy_b",
+      "type": "cone",
+      "size": [
+        1.25,
+        2.1,
+        16
+      ],
+      "loc": [
+        4.0,
+        2.6,
+        -3.2
+      ],
+      "material": "leaf_2"
+    },
+    {
+      "name": "trunk_c",
+      "type": "cyl",
+      "size": [
+        0.15,
+        1.8,
+        12
+      ],
+      "loc": [
+        3.6,
+        0.9,
+        2.6
+      ],
+      "material": "bark"
+    },
+    {
+      "name": "canopy_c",
+      "type": "cone",
+      "size": [
+        1.1,
+        1.9,
+        16
+      ],
+      "loc": [
+        3.6,
+        2.3,
+        2.6
+      ],
+      "material": "leaf"
+    },
+    {
+      "name": "fence_post",
+      "type": "box",
+      "size": [
+        0.12,
+        0.9,
+        0.12
+      ],
+      "loc": [
+        -2.2,
+        0.45,
+        -1.6
+      ],
+      "material": "wood",
+      "repeat": {
+        "count": 5,
+        "offset": [
+          0.9,
+          0,
+          0
+        ]
+      },
+      "bevel": {
+        "width": 0.012,
+        "segments": 2
+      }
+    },
+    {
+      "name": "fence_rail",
+      "type": "box",
+      "size": [
+        3.7,
+        0.1,
+        0.08
+      ],
+      "loc": [
+        -0.4,
+        0.68,
+        -1.6
+      ],
+      "material": "wood",
+      "bevel": {
+        "width": 0.008,
+        "segments": 2
+      }
+    },
+    {
+      "name": "crate",
+      "type": "box",
+      "size": [
+        0.72,
+        0.62,
+        0.62
+      ],
+      "loc": [
+        2.15,
+        0.31,
+        2.05
+      ],
+      "rot": [
+        0,
+        -22,
+        0
+      ],
+      "material": "wood",
+      "bevel": {
+        "width": 0.02,
+        "segments": 2
+      }
+    },
+    {
+      "name": "crate_strap",
+      "type": "box",
+      "size": [
+        0.74,
+        0.1,
+        0.64
+      ],
+      "loc": [
+        2.15,
+        0.31,
+        2.05
+      ],
+      "rot": [
+        0,
+        -22,
+        0
+      ],
+      "material": "iron"
+    },
+    {
+      "name": "barrel",
+      "type": "cyl",
+      "size": [
+        0.34,
+        0.78,
+        20
+      ],
+      "loc": [
+        2.95,
+        0.39,
+        1.15
+      ],
+      "material": "wood"
+    },
+    {
+      "name": "barrel_band_a",
+      "type": "cyl",
+      "size": [
+        0.36,
+        0.09,
+        20
+      ],
+      "loc": [
+        2.95,
+        0.2,
+        1.15
+      ],
+      "material": "iron"
+    },
+    {
+      "name": "barrel_band_b",
+      "type": "cyl",
+      "size": [
+        0.36,
+        0.09,
+        20
+      ],
+      "loc": [
+        2.95,
+        0.58,
+        1.15
+      ],
+      "material": "iron"
+    },
+    {
+      "name": "hero",
+      "type": "humanoid",
+      "loc": [
+        -1.25,
+        0,
+        1.25
+      ],
+      "rot": [
+        0,
+        168,
+        0
+      ],
+      "height": 1.72,
+      "arm_swing": 12,
+      "leg_swing": 6,
+      "skin": "skin",
+      "cloth": "cloth_red",
+      "dark": "dark"
+    },
+    {
+      "name": "companion",
+      "type": "humanoid",
+      "loc": [
+        0.95,
+        0,
+        1.75
+      ],
+      "rot": [
+        0,
+        -28,
+        0
+      ],
+      "height": 1.62,
+      "arm_swing": 26,
+      "leg_swing": 16,
+      "skin": "skin",
+      "cloth": "cloth_blue",
+      "dark": "dark"
+    },
+    {
+      "name": "guard",
+      "type": "humanoid",
+      "loc": [
+        -2.35,
+        0,
+        -0.95
+      ],
+      "rot": [
+        0,
+        62,
+        0
+      ],
+      "height": 1.78,
+      "arm_swing": 4,
+      "leg_swing": 2,
+      "skin": "skin",
+      "cloth": "cloth_green",
+      "dark": "dark"
+    }
+  ]
+}

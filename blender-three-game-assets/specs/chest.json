@@ -1,0 +1,46 @@
+{
+  "name": "loot_chest",
+  "up": "y",
+  "join": true,
+  "materials": {
+    "wood":      { "color": [0.42, 0.24, 0.12], "roughness": 0.72 },
+    "wood_dark": { "color": [0.30, 0.17, 0.09], "roughness": 0.80 },
+    "iron":      { "color": [0.36, 0.37, 0.40], "roughness": 0.38, "metallic": 0.90 },
+    "brass":     { "color": [0.85, 0.63, 0.25], "roughness": 0.28, "metallic": 1.00 },
+    "glow":      { "color": [1.00, 0.82, 0.35], "roughness": 0.40,
+                   "emission": [1.0, 0.75, 0.30], "emission_strength": 2.5 }
+  },
+  "objects": [
+    { "name": "body", "type": "box", "size": [1.00, 0.42, 0.62], "loc": [0, 0.21, 0],
+      "material": "wood", "bevel": { "width": 0.025, "segments": 2 } },
+
+    { "name": "lid", "type": "box", "size": [1.03, 0.17, 0.65], "loc": [0, 0.505, 0],
+      "material": "wood", "bevel": { "width": 0.045, "segments": 3 } },
+
+    { "name": "lid_top", "type": "cyl", "size": [0.315, 1.02, 28],
+      "loc": [0, 0.552, 0], "rot": [0, 0, 90], "scale": [0.45, 1, 1],
+      "material": "wood_dark", "bevel": { "width": 0.01, "segments": 2 } },
+
+    { "name": "band_l", "type": "box", "size": [0.07, 0.50, 0.68], "loc": [0.30, 0.25, 0],
+      "material": "iron", "bevel": { "width": 0.008, "segments": 2 } },
+    { "name": "band_r", "type": "box", "size": [0.07, 0.50, 0.68], "loc": [-0.30, 0.25, 0],
+      "material": "iron", "bevel": { "width": 0.008, "segments": 2 } },
+
+    { "name": "rim", "type": "box", "size": [1.05, 0.035, 0.66], "loc": [0, 0.435, 0],
+      "material": "iron", "bevel": { "width": 0.008, "segments": 2 } },
+
+    { "name": "lock", "type": "box", "size": [0.14, 0.16, 0.07], "loc": [0, 0.44, 0.345],
+      "material": "brass", "bevel": { "width": 0.012, "segments": 2 } },
+    { "name": "lock_core", "type": "cyl", "size": [0.028, 0.05, 16],
+      "loc": [0, 0.45, 0.375], "rot": [90, 0, 0], "material": "glow" },
+
+    { "name": "foot_fl", "type": "box", "size": [0.12, 0.06, 0.12], "loc": [0.40, 0.03, 0.24],
+      "material": "iron", "bevel": { "width": 0.006, "segments": 2 } },
+    { "name": "foot_fr", "type": "box", "size": [0.12, 0.06, 0.12], "loc": [0.40, 0.03, -0.24],
+      "material": "iron", "bevel": { "width": 0.006, "segments": 2 } },
+    { "name": "foot_bl", "type": "box", "size": [0.12, 0.06, 0.12], "loc": [-0.40, 0.03, 0.24],
+      "material": "iron", "bevel": { "width": 0.006, "segments": 2 } },
+    { "name": "foot_br", "type": "box", "size": [0.12, 0.06, 0.12], "loc": [-0.40, 0.03, -0.24],
+      "material": "iron", "bevel": { "width": 0.006, "segments": 2 } }
+  ]
+}
