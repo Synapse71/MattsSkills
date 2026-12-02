@@ -110,6 +110,48 @@ def match_score(hay, query):
 
     return sum(1 for t in toks if has(t))
 
+
+def pick(d, *names, default=None):
+    """按多个候选名取值，大小写不敏感（Poly Pizza 的字段是首字母大写的）。"""
+    if not isinstance(d, dict):
+        return default
+    for n in names:
+        if n in d and d[n] is not None:
+            return d[n]
+    low = {str(k).lower(): v for k, v in d.items()}
+    for n in names:
+        v = low.get(n.lower())
+        if v is not None:
+            return v
+    return default
+
+
+POLYPIZZA_LICENCES = {0: "CC-BY", 1: "CC0"}
+
+
+def _polypizza_record(rec):
+    """把 Poly Pizza 的原始记录（ID / Title / Creator / Licence / Tri Count …）
+    转成统一的搜索结果；顺带产出 CC-BY 必需的署名文本。"""
+    rid = pick(rec, "ID", "id")
+    title = pick(rec, "Title", "name") or ""
+    creator = pick(rec, "Creator", "creator") or {}
+    who = creator.get("Username") or creator.get("username") if isinstance(creator, dict) else creator
+    lic = pick(rec, "Licence", "License", "license")
+    licence = POLYPIZZA_LICENCES.get(lic, str(lic) if lic is not None else "CC0/CC-BY")
+    return {
+        "library": "polypizza",
+        "id": str(rid) if rid is not None else "",
+        "name": title,
+        "tags": (pick(rec, "Tags", "tags") or [])[:6],
+        "size_m": None,
+        "tris": pick(rec, "Tri Count", "TriCount", "triCount", "tris"),
+        "license": licence,
+        "attribution": (pick(rec, "Attribution", "attribution")
+                        or (title + (f" by {who}" if who else ""))),
+        "url": f"https://poly.pizza/m/{rid}",
+        "download": pick(rec, "Download", "download"),
+    }
+
 # ---------------------------------------------------------------- HTTP
 def _ssl_ctx():
     """macOS 的 python.org 版常常没有 CA 证书，逐级找可用的。"""
@@ -205,17 +247,26 @@ def search_polypizza(lib, query, asset_type, limit):
     if not key:
         sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=...；"
                  "或改用 blender-mcp 的 search_assets，或人工下载")
-    url = f"https://api.poly.pizza/v1.1/search/{urllib.parse.quote(query)}?limit={limit}"
+    # 注意：poly.pizza 的查询参数是首字母大写的，小写会被 200 静默忽略
+    url = (f"https://api.poly.pizza/v1.1/search/{urllib.parse.quote(query)}"
+           f"?Limit={int(limit)}")
     data = http_json(url, {"x-auth-token": key})
-    out = []
-    for a in (data.get("results") or data.get("models") or []):
-        out.append({
-            "library": "polypizza", "id": str(a.get("id") or a.get("_id")),
-            "name": a.get("name") or "", "tags": [], "size_m": None,
-            "license": a.get("license") or "CC0/CC-BY",
-            "url": a.get("Download") or a.get("download") or "",
-        })
+    out = [_polypizza_record(a) for a in (pick(data, "results", "models") or [])
+           if isinstance(a, dict)]
     return out[:limit]
+
+
+def fetch_polypizza(lib, asset_id, out_dir, res=None):
+    key = os.environ.get(lib.get("requires") or "POLYPIZZA_API_KEY")
+    if not key:
+        sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=...")
+    rec = http_json(f"https://api.poly.pizza/v1.1/model/{urllib.parse.quote(str(asset_id))}",
+                    {"x-auth-token": key})
+    url = pick(rec, "Download", "download")
+    if not url:
+        sys.exit(f"polypizza {asset_id} 没有可下载的 GLB")
+    # CDN 是独立域名，不带 API key
+    return download(url, out_dir, f"{asset_id}.glb")
 
 
 def search_sketchfab(lib, query, asset_type, limit):
@@ -457,11 +508,12 @@ def cmd_search(cfg, args):
     if not results:
         print("no results")
         return
-    print(f"{'LIB':<11} {'ID':<28} {'NAME':<28} {'SIZE':<8} LICENSE")
+    print(f"{'LIB':<11} {'ID':<26} {'NAME':<26} {'SIZE':<7} {'TRIS':<7} LICENSE")
     for r in results:
         size = f"{r['size_m']}m" if r.get("size_m") else "-"
-        print(f"{r['library']:<11} {str(r['id'])[:27]:<28} {r['name'][:27]:<28} "
-              f"{size:<8} {r.get('license','')}")
+        tris = str(r.get("tris")) if r.get("tris") else "-"
+        print(f"{r['library']:<11} {str(r['id'])[:25]:<26} {str(r['name'])[:25]:<26} "
+              f"{size:<7} {tris:<7} {r.get('license','')}")
 
 
 def cmd_fetch(cfg, args):
@@ -489,6 +541,8 @@ def _fetch_by_kind(lib, asset_id, out, res):
         return fetch_polyhaven(lib, asset_id, out, res)
     if k == "ambientcg":
         return fetch_ambientcg(lib, asset_id, out, res)
+    if k == "polypizza":
+        return fetch_polypizza(lib, asset_id, out)
     if k in ("local", "http"):
         return fetch_simple(lib, asset_id, out)
     sys.exit(f"{lib['_name']}: 该源不支持 fetch，用 MCP 或手动下载")

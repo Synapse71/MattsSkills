@@ -37,9 +37,21 @@ python3 scripts/assets.py fetch studio barrel_01 --out assets/    # 自定义库
 | polypizza | polypizza | off | CC0/CC-BY；需要 `POLYPIZZA_API_KEY`；CC-BY 要署名 |
 | sketchfab | sketchfab | off | 授权逐件不同；需要 OAuth |
 
+poly.pizza 注意：**查询参数是首字母大写的**（`Limit`），小写会被 200 静默忽略；
+结果的字段也是 `ID` / `Title` / `Creator.Username` / `Licence`（0=CC-BY，1=CC0）/
+`Tri Count`。`assets.py` 已做大小写兼容，并把 `tris` 与 `attribution` 带进结果；
+**CC-BY 的素材必须在交付报告里带上署名文本**。
+
+```bash
+export POLYPIZZA_API_KEY=...
+python3 scripts/assets.py search tree --lib polypizza
+python3 scripts/assets.py fetch polypizza <ID> --out assets/
+```
+
 `fetch` 的产物：
 - polyhaven → `<out>/<id>/` 下 gltf + bin + `textures/`（v1.0 起自动补贴图）
 - ambientcg → `<out>/<id>.zip`（1K-JPG）
+- polypizza → `<out>/<ID>.glb`（自包含，无 sidecar 贴图）
 - local → 直接返回源文件绝对路径（不复制）
 - http → 下载到 `<out>/`
 
