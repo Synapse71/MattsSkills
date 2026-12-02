@@ -48,6 +48,10 @@ python3 scripts/assets.py search tree --lib polypizza
 python3 scripts/assets.py fetch polypizza <ID> --out assets/
 ```
 
+key 的查找顺序：环境变量 `POLYPIZZA_API_KEY` → `~/.claude/settings.json` 的 `env`
+→ `~/.claude/settings.local.json` 的 `env`。所以只要 Claude Code 里配好，
+命令行直接跑也能用。
+
 `fetch` 的产物：
 - polyhaven → `<out>/<id>/` 下 gltf + bin + `textures/`（v1.0 起自动补贴图）
 - ambientcg → `<out>/<id>.zip`（1K-JPG）

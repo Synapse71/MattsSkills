@@ -111,6 +111,25 @@ def match_score(hay, query):
     return sum(1 for t in toks if has(t))
 
 
+
+def _api_key(lib):
+    """按顺序找 key：环境变量 → ~/.claude/settings*.json 的 env → 库条目里的 api_key。
+    这样在 Claude Code 里配好的 key，命令行直接跑也能用上。"""
+    name = lib.get("requires") or "POLYPIZZA_API_KEY"
+    v = os.environ.get(name)
+    if v:
+        return v
+    for path in ("~/.claude/settings.json", "~/.claude/settings.local.json"):
+        try:
+            with open(os.path.expanduser(path)) as f:
+                v = (json.load(f).get("env") or {}).get(name)
+            if v:
+                return v
+        except Exception:
+            pass
+    return lib.get("api_key")
+
+
 def pick(d, *names, default=None):
     """按多个候选名取值，大小写不敏感（Poly Pizza 的字段是首字母大写的）。"""
     if not isinstance(d, dict):
@@ -244,10 +263,11 @@ def search_ambientcg(lib, query, asset_type, limit):
 
 
 def search_polypizza(lib, query, asset_type, limit):
-    key = os.environ.get(lib.get("requires") or "POLYPIZZA_API_KEY")
+    key = _api_key(lib)
     if not key:
-        sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=...；"
-                 "或改用 blender-mcp 的 search_assets，或人工下载")
+        sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=... "
+                 "（或写进 ~/.claude/settings.json 的 env）；"
+                 "也可改用 blender-mcp 的 search_assets，或人工下载")
     # 注意：poly.pizza 的查询参数是首字母大写的，小写会被 200 静默忽略
     url = (f"https://api.poly.pizza/v1.1/search/{urllib.parse.quote(query)}"
            f"?Limit={int(limit)}")
@@ -258,9 +278,10 @@ def search_polypizza(lib, query, asset_type, limit):
 
 
 def fetch_polypizza(lib, asset_id, out_dir, res=None):
-    key = os.environ.get(lib.get("requires") or "POLYPIZZA_API_KEY")
+    key = _api_key(lib)
     if not key:
-        sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=...")
+        sys.exit("polypizza 需要 API key：export POLYPIZZA_API_KEY=... "
+                 "（或写进 ~/.claude/settings.json 的 env）")
     rec = http_json(f"https://api.poly.pizza/v1.1/model/{urllib.parse.quote(str(asset_id))}",
                     {"x-auth-token": key})
     url = pick(rec, "Download", "download")
