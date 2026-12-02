@@ -12,6 +12,38 @@ license: MIT
 **素材拼装 + 布局 + 打光 + 参数化补件**（游戏 jam / 中核关卡级）。
 hero 资产（角色面部、有机曲面、手绘材质）不在能力范围内，遇到要如实说，不要用基本体硬凑。
 
+## 命令入口（Claude Code：`/blender-three-game-assets <子命令>`）
+
+在 Claude Code 里不要手动敲 python，直接用斜杠命令。`$ARGUMENTS` 的第一个词决定动作，
+**直接执行对应脚本，不要重新规划流程**：
+
+| 你输入 | 实际执行 |
+|---|---|
+| `/blender-three-game-assets` 或 `help` | 打印这张表 |
+| `/blender-three-game-assets assets-list` | `python3 scripts/assets.py list` |
+| `/blender-three-game-assets assets-on polyhaven polypizza` | `assets.py enable …` |
+| `/blender-three-game-assets assets-off sketchfab` | `assets.py disable …` |
+| `/blender-three-game-assets assets-add studio --local ~/Assets/Props` | `assets.py add studio --kind local --path …` |
+| `/blender-three-game-assets assets-add team --http https://…/index.json` | `assets.py add team --kind http --index-url …` |
+| `/blender-three-game-assets assets-rm studio` | `assets.py remove studio` |
+| `/blender-three-game-assets assets-find "wooden chest" --type models` | `assets.py search …` |
+| `/blender-three-game-assets assets-get polyhaven treasure_chest --out assets` | `assets.py fetch …` |
+| `/blender-three-game-assets doctor` | `python3 scripts/doctor.py` |
+| `/blender-three-game-assets build specs/chest.json models/chest.glb` | `blender -b -P scripts/build_scene.py -- …` |
+| `/blender-three-game-assets check models/chest.glb --height 0.7` | `python3 scripts/validate_glb.py …` |
+| `/blender-three-game-assets shot models/chest.glb renders/chest.png` | `./scripts/shot.sh …` |
+| `/blender-three-game-assets compare ref.png renders/chest.png` | `python3 scripts/compare_sheet.py …` |
+| `/blender-three-game-assets compare-metrics ref.png renders/front.png` | `python3 scripts/compare_metrics.py …` |
+
+执行规则：
+- 脚本在本 skill 目录下的 `scripts/`；先 `cd` 到 skill 目录再跑，或用绝对路径。
+- 只执行 + 一句话汇总结果（例：「已关闭 sketchfab。当前启用：polyhaven, ambientcg」），
+  不要复述脚本实现。
+- `assets-*` 一律走 `assets.py`，**不要绕过开关直接调 API**。
+- 参数没给全时（如 `assets-add` 少了 `--local/--http`），按上表补齐再执行，不要反问。
+- 宿主没有 `/` 语法时（Codex 说 "use blender-three-game-assets"、Hermes 自动加载），
+  把上表当作自然语言意图映射即可。
+
 ## 四条硬规则
 
 1. **素材优先是强制的**，不是可选项。hero 道具/建筑/植被/地面材质，必须先搜**已启用的**

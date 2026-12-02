@@ -42,13 +42,17 @@ def first_exe(paths, fallback=""):
 def check():
     r = {}
 
-    r["python"] = {"value": sys.version.split()[0], "ok": sys.version_info >= (3, 9)}
+    r["python"] = {"value": f"{sys.version.split()[0]}  ({sys.executable})",
+                   "ok": sys.version_info >= (3, 9)}
 
     try:
         from PIL import Image, ImageStat  # noqa: F401
         r["pillow"] = {"value": "installed", "ok": True}
     except Exception:
-        r["pillow"] = {"value": "missing（截图自检/对比板/度量会降级）", "ok": False}
+        r["pillow"] = {"value": "missing（截图自检/度量会降级）。"
+                                "装：python3 -m pip install pillow，"
+                                "或 uv run --with pillow python scripts/doctor.py",
+                       "ok": False}
 
     b = first_exe(BLENDER_CANDIDATES, "blender")
     r["blender"] = {"value": b or "not found", "ok": bool(b)}

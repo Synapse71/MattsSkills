@@ -1,5 +1,10 @@
 # 素材库注册表（开关 / 挂载 / 检索）
 
+> **Claude Code 里用子命令，不要手敲 python：**
+> `/blender-three-game-assets assets-list`、`assets-on/off`、`assets-add`、`assets-rm`、
+> `assets-find`、`assets-get`。
+> 下文的 `python3 scripts/assets.py …` 是等价的底层命令，供 Codex / Hermes / 排障使用。
+
 CLI：`scripts/assets.py`；注册表：`~/.config/game-assets/libraries.json`
 （换路径：`export GAME_ASSETS_CONFIG=/path/to/libraries.json`）
 
