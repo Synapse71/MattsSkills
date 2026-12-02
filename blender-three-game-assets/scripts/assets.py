@@ -220,6 +220,7 @@ def search_polyhaven(lib, query, asset_type, limit):
             "name": meta.get("name") or aid,
             "tags": (meta.get("tags") or [])[:6],
             "size_m": size_m, "license": "CC0", "_score": sc,
+            "tris": meta.get("polycount"),          # Poly Haven 发布的 polycount（原始面数）
             "_dl": int(meta.get("download_count", 0)),
             "url": f"https://polyhaven.com/a/{aid}",
         })
@@ -309,6 +310,7 @@ def search_local(lib, query, asset_type, limit):
         out.append({
             "library": lib["_name"], "id": a.get("id"), "name": a.get("name") or a.get("id"),
             "tags": (a.get("tags") or [])[:6], "size_m": a.get("size_m"), "_score": sc,
+            "tris": a.get("tris") or a.get("tri_count"),
             "license": a.get("license") or lib.get("license") or "unknown",
             "url": os.path.join(lib["path"], a.get("file") or a.get("id")),
         })
@@ -333,6 +335,7 @@ def search_http(lib, query, asset_type, limit):
         out.append({
             "library": lib["_name"], "id": a.get("id"), "name": a.get("name") or a.get("id"),
             "tags": (a.get("tags") or [])[:6], "size_m": a.get("size_m"), "_score": sc,
+            "tris": a.get("tris") or a.get("tri_count"),
             "license": a.get("license") or lib.get("license") or "unknown", "url": url,
         })
     return out[:limit]

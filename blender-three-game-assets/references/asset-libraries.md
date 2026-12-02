@@ -55,6 +55,12 @@ python3 scripts/assets.py fetch polypizza <ID> --out assets/
 - local → 直接返回源文件绝对路径（不复制）
 - http → 下载到 `<out>/`
 
+面数（`tris`）来源：
+- polyhaven → API 的 `polycount`（三角面）；直接决定要不要在导入后减面
+- polypizza → API 的 `Tri Count`
+- ambientcg → 只有材质，无面数
+- local/http 索引里写了 `tris` 就显示，没写就是 `-`
+
 ## 挂载自定义库
 
 ### 1) 本地目录
